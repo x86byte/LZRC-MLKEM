@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(LZRC_MLKEM_DIR "" CACHE PATH "Path to a local checkout of BinaryHardening/LZRC-MLKEM")
+set(LZRC_MLKEM_DIR "" CACHE PATH "Path to a local checkout of BinaryHardening/lzrc")
 
 if(LZRC_MLKEM_DIR)
     set(LZRC_BUILD_TESTS OFF CACHE BOOL "" FORCE)

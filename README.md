@@ -172,11 +172,11 @@ A sound construction for software protection should:
 - Zeroize secrets, compare authentication tags in constant time, and reject malformed keys and ciphertexts before use.
 - Treat the endpoint as hostile and design key provisioning accordingly.
 
-The companion library at https://github.com/BinaryHardening/LZRC-MLKEM applies those rules in C++23. It wraps a FIPS 203 ML-KEM-1024 core, adds HKDF-SHA-256 and ChaCha20-Poly1305, and exposes envelope encryption, a mutually keyed session protocol, protected strings, and chunked payload sealing. Prebuilt releases are available at https://github.com/BinaryHardening/LZRC-MLKEM/releases. The library is a defensive engineering response to the technique, not a reproduction of the Lazarus tooling.
+The companion library `lzrc` at https://github.com/BinaryHardening/lzrc applies those rules in C++23. It wraps a FIPS 203 ML-KEM-1024 core, adds HKDF-SHA-256 and ChaCha20-Poly1305, and exposes envelope encryption, a mutually keyed session protocol, protected strings, and chunked payload sealing. Prebuilt releases are available at https://github.com/BinaryHardening/lzrc/releases. The library is a defensive engineering response to the technique, not a reproduction of the Lazarus tooling.
 
 ## Reference C++23 usage example
 
-The `examples/` directory contains a complete C++23 program (`examples/software_protection_demo.cpp`) that links against `BinaryHardening/LZRC-MLKEM` (https://github.com/BinaryHardening/LZRC-MLKEM) and demonstrates all four protection surfaces:
+The `examples/` directory contains a complete C++23 program (`examples/software_protection_demo.cpp`) that links against `BinaryHardening/lzrc` (https://github.com/BinaryHardening/lzrc) and demonstrates all four protection surfaces:
 
 - Generating an ML-KEM-1024 key pair and computing its SHA-256 public-key fingerprint.
 - Sealing a sensitive string at build time (`protect_string` and `protect_string_as_cpp_source`), recovering it at runtime (`ProtectedString::open`), and verifying that a mismatched label is rejected.
@@ -189,15 +189,15 @@ The `examples/` directory contains a complete C++23 program (`examples/software_
 Clone both repositories side by side:
 
 ```sh
-git clone https://github.com/BinaryHardening/LZRC-MLKEM.git
-git clone https://github.com/x86byte/LZRC-MLKEM-Delivery.git
+git clone https://github.com/BinaryHardening/lzrc.git
+git clone https://github.com/x86byte/LZRC-MLKEM.git
 ```
 
 Configure, build, and run on Linux or macOS:
 
 ```sh
-cd LZRC-MLKEM-Delivery
-cmake -S examples -B examples/build -DLZRC_MLKEM_DIR=../LZRC-MLKEM -DCMAKE_BUILD_TYPE=Release
+cd LZRC-MLKEM
+cmake -S examples -B examples/build -DLZRC_MLKEM_DIR=../lzrc -DCMAKE_BUILD_TYPE=Release
 cmake --build examples/build --config Release
 ./examples/build/software_protection_demo
 ```
@@ -205,13 +205,13 @@ cmake --build examples/build --config Release
 Configure, build, and run on Windows (PowerShell with Visual Studio 2022 / MSVC C++23):
 
 ```powershell
-cd LZRC-MLKEM-Delivery
-cmake -S examples -B examples/build -DLZRC_MLKEM_DIR=..\LZRC-MLKEM -DCMAKE_BUILD_TYPE=Release
+cd LZRC-MLKEM
+cmake -S examples -B examples/build -DLZRC_MLKEM_DIR=..\lzrc -DCMAKE_BUILD_TYPE=Release
 cmake --build examples/build --config Release
 .\examples\build\Release\software_protection_demo.exe
 ```
 
-If you installed `BinaryHardening/LZRC-MLKEM` from a release package or via `cmake --install`, omit `-DLZRC_MLKEM_DIR` and pass `-DCMAKE_PREFIX_PATH=/path/to/lzrc-mlkem-install` instead.
+If you installed `BinaryHardening/lzrc` from a release package or via `cmake --install`, omit `-DLZRC_MLKEM_DIR` and pass `-DCMAKE_PREFIX_PATH=/path/to/lzrc-install` instead.
 
 ## Open questions
 

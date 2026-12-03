@@ -1,5 +1,5 @@
 // Demonstrates defensive post-quantum software protection using
-// BinaryHardening/LZRC-MLKEM in C++23:
+// BinaryHardening/lzrc (https://github.com/BinaryHardening/lzrc) in C++23:
 //   1. ML-KEM-1024 key generation and public-key fingerprinting
 //   2. Build-time string protection and runtime unwrapping
 //   3. Authenticated envelope encryption for configuration / license records
