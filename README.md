@@ -174,6 +174,24 @@ A sound construction for software protection should:
 
 The companion library in `BinaryHardening/LZRC-MLKEM` applies those rules in C++23. It wraps a FIPS 203 ML-KEM-1024 core, adds HKDF-SHA-256 and ChaCha20-Poly1305, and exposes envelope encryption, a mutually keyed session protocol, protected strings, and chunked payload sealing. The library is a defensive engineering response to the technique, not a reproduction of the Lazarus tooling.
 
+## Reference C++23 usage example
+
+The `examples/` directory contains a complete C++23 program (`examples/software_protection_demo.cpp`) that links against `BinaryHardening/LZRC-MLKEM` and demonstrates all four protection surfaces:
+
+- Generating an ML-KEM-1024 key pair and computing its SHA-256 public-key fingerprint.
+- Sealing a sensitive string at build time (`protect_string` and `protect_string_as_cpp_source`), recovering it at runtime (`ProtectedString::open`), and verifying that a mismatched label is rejected.
+- Encrypting configuration data in an authenticated envelope (`seal_envelope` and `open_envelope`) bound to associated data, and verifying that ciphertext tampering fails authentication.
+- Sealing and recovering a multi-chunk binary payload (`seal_payload` and `open_payload`).
+- Establishing a bidirectional post-quantum communication session (`SessionFactory::initiate`, `SessionFactory::accept`, `Session::finish`, `send_text`, and `receive`) and verifying that replayed records are rejected.
+
+To build and run the example against a local checkout of `BinaryHardening/LZRC-MLKEM`:
+
+```sh
+cmake -S examples -B examples/build -DLZRC_MLKEM_DIR=/path/to/LZRC-MLKEM -DCMAKE_BUILD_TYPE=Release
+cmake --build examples/build --config Release
+./examples/build/Release/software_protection_demo
+```
+
 ## Open questions
 
 The public reporting leaves several technical questions unanswered:
